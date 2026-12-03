@@ -1,8 +1,11 @@
 #pragma once
 
 #include "../utils/StringLib.h"
+#include "Trie.h"
 #include <fstream>
+#include <iostream>
 #include <map>
+#include <string>
 #include <unordered_map>
 #include <vector>
 using namespace std;
@@ -15,10 +18,11 @@ public:
   };
 
 private:
-  inline static string _usersDatabaseFileDirectory = "../Database/Users.txt";
+  inline static string _usersDatabaseFileDirectory = "./Database/Users.txt";
   inline static string _dataSeparator = "#//#";
-  static map<int, stUser> _users;
-  static unordered_map<string, int> _usernamePasswordsPairs;
+  inline static map<int, stUser> _users;
+  inline static unordered_map<string, int> _usernamePasswordsPairs;
+  inline static Trie trie;
 
   static void _LoadData() {
     fstream file;
@@ -39,6 +43,29 @@ private:
 
         _usernamePasswordsPairs[tempUser.Username] = tempUser.ID;
         _users[tempUser.ID] = tempUser;
+      }
+
+      file.close();
+    }
+  }
+
+  static string _convertUserToLinearString(stUser user) {
+    string row = to_string(user.ID) + _dataSeparator + user.Name +
+                 _dataSeparator + user.Password;
+    for (int i = 0; i < user.FollowingIDs.size(); i++)
+      row += _dataSeparator + to_string(user.FollowingIDs[i]);
+
+    return row;
+  }
+
+  static void _saveData() {
+    fstream file;
+    file.open(_usersDatabaseFileDirectory, ios::in);
+
+    if (file.is_open()) {
+      for (pair<int, stUser> user : _users) {
+        string row = _convertUserToLinearString(user.second);
+        file << row << endl;
       }
 
       file.close();
@@ -69,7 +96,10 @@ public:
     stUser searchedUser = _users[ID];
     if (searchedUser.Password == Password)
       return searchedUser.ID;
+
     else
       return -1;
   }
+
+  static vector<int> BeginWith(string s) { return trie.BeginsWith(s); }
 };

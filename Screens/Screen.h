@@ -31,9 +31,32 @@ private:
   }
 
 protected:
-  static void HeaderController(string title) {}
+  static void HeaderController(string title) {
+    /*
+     * print the header in this format
+     *
+     * ########################
+     *          Title
+     * ########################
+     * /
+  }
 
-  static int ChoiceController(vector<string> List) {}
+  static int ChoiceController(vector<string> List) {
+    /*
+     * print choices in this format
+     *
+     * [1] string 1
+     * [2] string 2
+     * [3] string 3
+     * [4] string 4
+     * [5] string 5
+     * [6] string 6
+     * ...
+     * [n] string n
+     * Input a Number from 1 ~ n
+     * return the input number
+     */
+  }
 
 public:
   static void SuspendScreen() {
