@@ -75,6 +75,8 @@ public:
             }
           }
         }
+
+        delete currentUser.first;
       }
     }
 
