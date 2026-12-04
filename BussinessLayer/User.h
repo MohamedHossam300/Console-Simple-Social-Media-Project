@@ -82,7 +82,7 @@ public:
         pair<User *, int> currentUser = qu.front();
         qu.pop();
 
-        vector<int> FollowingIDs = currentUser.first->_FollowingIDs;
+        const vector<int> &FollowingIDs = currentUser.first->_FollowingIDs;
 
         User *searchedUser;
         for (int i = 0; i < FollowingIDs.size(); i++) {
@@ -126,7 +126,7 @@ public:
         pair<User *, int> currentUser = qu.front();
         qu.pop();
 
-        vector<int> FollowingIDs = currentUser.first->_FollowingIDs;
+        const vector<int> &FollowingIDs = currentUser.first->_FollowingIDs;
 
         User *searchedUser;
         for (int i = 0; i < FollowingIDs.size(); i++) {
