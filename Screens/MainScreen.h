@@ -5,5 +5,5 @@
 class MainScreen : protected Screen {
 
 public:
-  static void Show() {}
+  static void Show();
 };

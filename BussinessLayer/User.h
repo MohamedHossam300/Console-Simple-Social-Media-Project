@@ -8,6 +8,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+
 using namespace std;
 class User {
 private:
@@ -65,17 +66,17 @@ public:
       return NULL;
   }
 
-  static vector<vector<pair<int, string>>> RecommendationSystem(int ID) {
+  vector<vector<pair<int, string>>> RecommendUsers() {
     vector<vector<pair<int, string>>> RecommendationVector;
     unordered_map<int, bool> visited;
 
     queue<pair<User *, int>> qu;
 
-    User *currentUser = Find(ID);
+    User *currentUser = Find(this->ID());
 
     if (currentUser != NULL) {
       qu.push({currentUser, 0});
-      visited[ID] = true;
+      visited[this->ID()] = true;
 
       while (!qu.empty()) {
         pair<User *, int> currentUser = qu.front();
@@ -91,11 +92,12 @@ public:
               qu.push({searchedUser, currentUser.second + 1});
               visited[FollowingIDs[i]] = true;
 
-              if (currentUser.second == RecommendationVector.size())
+              if (currentUser.second == RecommendationVector.size() + 1)
                 RecommendationVector.push_back(vector<pair<int, string>>());
 
-              RecommendationVector[currentUser.second].push_back(
-                  {searchedUser->ID(), searchedUser->Username()});
+              if (currentUser.second != 0)
+                RecommendationVector[currentUser.second - 1].push_back(
+                    {searchedUser->ID(), searchedUser->Username()});
             }
           }
         }
@@ -105,5 +107,44 @@ public:
     }
 
     return RecommendationVector;
+  }
+
+  unordered_map<int, int> UsersCloseness() {
+    unordered_map<int, int> UsersClosenessMap;
+    unordered_map<int, bool> visited;
+
+    queue<pair<User *, int>> qu;
+
+    User *currentUser = Find(this->ID());
+
+    if (currentUser != NULL) {
+      qu.push({currentUser, 0});
+      visited[this->ID()] = true;
+      UsersClosenessMap[this->ID()] = -1;
+
+      while (!qu.empty()) {
+        pair<User *, int> currentUser = qu.front();
+        qu.pop();
+
+        vector<int> FollowingIDs = currentUser.first->_FollowingIDs;
+
+        User *searchedUser;
+        for (int i = 0; i < FollowingIDs.size(); i++) {
+          if (!visited[FollowingIDs[i]]) {
+            searchedUser = Find(FollowingIDs[i]);
+            if (searchedUser != NULL) {
+              qu.push({searchedUser, currentUser.second + 1});
+              visited[FollowingIDs[i]] = true;
+
+              UsersClosenessMap[searchedUser->ID()] = currentUser.second + 1;
+            }
+          }
+        }
+
+        delete currentUser.first;
+      }
+    }
+
+    return UsersClosenessMap;
   }
 };

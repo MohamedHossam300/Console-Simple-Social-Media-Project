@@ -21,5 +21,5 @@ public:
 
   void clear();
 
-  ~Trie() { clear(); }
+  // ~Trie() { clear(); }
 };
