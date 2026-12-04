@@ -9,6 +9,7 @@ private:
   int _ID;
   string _postDetails;
   int _likes, _UserID;
+  bool is_deleted;
 
 public:
   /*
@@ -21,6 +22,8 @@ public:
   void save(); // save the updated Post object
 
   static Posts *Find(int ID);
+
+  void deletePost();
 
   static stack<Posts> getAllPosts();
 

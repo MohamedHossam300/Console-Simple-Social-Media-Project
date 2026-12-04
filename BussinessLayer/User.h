@@ -49,6 +49,9 @@ public:
   bool EditPost(string newPostContent); // the publisher is the only one that
                                         // able to edit the post
 
+  void DeltePost(Posts post); // the publisher is the only one that
+                              // able to delete the post
+
   static vector<pair<int, string>> UserBeginWith(string s);
 
   static bool IsExists(string Username, string password);
