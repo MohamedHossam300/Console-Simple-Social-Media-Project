@@ -24,7 +24,9 @@ class SearchEngine {
   string _wordCleaner(string s) {
     string newS;
     for (int i = 0; i < s.size(); i++) {
-      if (s[i] != '!' && s[i] != ',' && s[i] != '?' && s[i] != '.') {
+      if (s[i] != '!' && s[i] != ',' && s[i] != '?' && s[i] != '.' &&
+          s[i] != ':' && s[i] != ';' && s[i] != '(' && s[i] != ')' &&
+          s[i] != '[' && s[i] != ']' && s[i] != '{' && s[i] != '}') {
         if (isalpha(s[i])) {
           s[i] = tolower(s[i]);
         }
@@ -72,20 +74,24 @@ public:
 
   vector<int> search(string s) {
     vector<string> stringTokenized = StringLib::split(s, " ");
-    if (stringTokenized.size()) {
-      unordered_map<string, int> wordsFreq;
-      long long squaredMagnitude = 0;
+    unordered_map<string, int> wordsFreq;
+    long long squaredMagnitude = 0;
 
-      for (int i = 0; i < stringTokenized.size(); i++) {
-        string cleanedWord = _wordCleaner(stringTokenized[i]);
-        if (cleanedWord.size() != 0)
-          wordsFreq[cleanedWord]++;
+    int wordsLen = 0;
+
+    for (int i = 0; i < stringTokenized.size(); i++) {
+      string cleanedWord = _wordCleaner(stringTokenized[i]);
+      if (cleanedWord.size() != 0) {
+        wordsFreq[cleanedWord]++;
+        wordsLen++;
       }
+    }
 
-      for (auto &c : wordsFreq) {
-        squaredMagnitude += c.second * c.second;
-      }
+    for (auto &c : wordsFreq) {
+      squaredMagnitude += c.second * c.second;
+    }
 
+    if (wordsLen) {
       vector<pair<double, int>> searchedPostsIDs;
 
       for (int i = 0; i < _Documents.size(); i++) {
@@ -93,7 +99,7 @@ public:
 
         long long dotProduct = 0;
         for (auto &c : wordsFreq) {
-          dotProduct += doc.wordsFreq[c.first] * c.second;
+          dotProduct += 1ll * doc.wordsFreq[c.first] * c.second;
         }
 
         double squaredCosine = dotProduct / (double)squaredMagnitude *
