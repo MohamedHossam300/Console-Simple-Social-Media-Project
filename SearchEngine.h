@@ -3,6 +3,7 @@
 #include "./DAL/PostsDAL.h"
 #include "./utils/StringLib.h"
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <fstream>
 #include <functional>
@@ -20,6 +21,21 @@ class SearchEngine {
 
   vector<stDocument> _Documents;
 
+  string _wordCleaner(string s) {
+    string newS;
+    for (int i = 0; i < s.size(); i++) {
+      if (s[i] != '!' && s[i] != ',' && s[i] != '?' && s[i] != '.') {
+        if (isalpha(s[i])) {
+          s[i] = tolower(s[i]);
+        }
+
+        newS.push_back(s[i]);
+      }
+    }
+
+    return newS;
+  }
+
   void _tokenizePosts() {
     stack<PostsDAL::stPost> posts = PostsDAL::getAllPosts();
 
@@ -34,7 +50,10 @@ class SearchEngine {
       vector<string> token = StringLib::split(currentPost.postDetails, " ");
       if (token.size()) {
         for (int i = 0; i < token.size(); i++) {
-          currentDocument.wordsFreq[token[i]]++;
+          string cleanedWord = _wordCleaner(token[i]);
+
+          if (cleanedWord.size() != 0)
+            currentDocument.wordsFreq[cleanedWord]++;
         }
 
         for (auto &c : currentDocument.wordsFreq) {
@@ -58,7 +77,9 @@ public:
       long long squaredMagnitude = 0;
 
       for (int i = 0; i < stringTokenized.size(); i++) {
-        wordsFreq[stringTokenized[i]]++;
+        string cleanedWord = _wordCleaner(stringTokenized[i]);
+        if (cleanedWord.size() != 0)
+          wordsFreq[cleanedWord]++;
       }
 
       for (auto &c : wordsFreq) {
