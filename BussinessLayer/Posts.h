@@ -11,7 +11,18 @@ private:
   int _likes, _UserID;
 
 public:
-  static stack<Posts> getAllPosts() {}
+  /*
+   * construct the setter and getter for all properties
+   * Note: _ID and _likes and _UserID is read only
+   */
 
-  void AddLike() {}
+  static Posts PublishPost(int _UserID);
+
+  void save(); // save the updated Post object
+
+  static Posts *Find(int ID);
+
+  static stack<Posts> getAllPosts();
+
+  void AddLike(); // increament the likes by one
 };

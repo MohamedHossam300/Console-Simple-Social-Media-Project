@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../DAL/UsersDAL.h"
+#include "./Posts.h"
 #include <algorithm>
 #include <iostream>
 #include <queue>
@@ -31,6 +32,26 @@ public:
   int ID() { return _ID; }
 
   string Username() { return _Username; }
+
+  /*
+   * complete the getter and setter
+   * Note: ID is read only
+   */
+
+  static User AddUser(string Name, string Username, string Password);
+
+  bool Save(); // save the updates of this object
+
+  bool followUser(int ID); // user can't follow himself or can't follow
+
+  Posts PublishPost(string postContent);
+
+  bool EditPost(string newPostContent); // the publisher is the only one that
+                                        // able to edit the post
+
+  static vector<pair<int, string>> UserBeginWith(string s);
+
+  static bool IsExists(string Username, string password);
 
   static User *Find(int ID) {
     UsersDAL::stUser currentUser;

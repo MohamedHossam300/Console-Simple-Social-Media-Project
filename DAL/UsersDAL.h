@@ -87,6 +87,14 @@ public:
     }
   }
 
+  static bool addUser(stUser user); // user's username must be unique
+
+  static bool update(stUser user);
+
+  static bool followUser(int ID,
+                         int followedID); // user can't follow himself or can't
+                                          // follow an already followed user
+
   static int IsExists(string Username, string Password) {
     int ID = _usernamePasswordsPairs[Username];
 
@@ -101,5 +109,7 @@ public:
       return -1;
   }
 
-  static vector<int> BeginWith(string s) { return trie.BeginsWith(s); }
+  static vector<pair<int, string>> BeginWith(string s) {
+    return trie.BeginsWith(s);
+  }
 };

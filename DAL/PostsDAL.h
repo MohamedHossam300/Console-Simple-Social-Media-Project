@@ -12,7 +12,12 @@ public:
   };
 
 public:
-  static void AddPost(stPost post) {}
+  static void AddPost(stPost post);
 
-  static stack<stPost> getAllPosts() {}
+  static void UpdatePost(stPost post); // the function get the new post info
+                                       // like new post content or likes updates
+
+  static bool Find(int ID, stPost &post);
+
+  static stack<stPost> getAllPosts();
 };
