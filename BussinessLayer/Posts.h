@@ -17,13 +17,17 @@ public:
    * Note: _ID and _likes and _UserID is read only
    */
 
-  static Posts PublishPost(int _UserID);
+  static Posts PublishPost(int _UserID, string postContent);
+
+  bool EditPost(string newPostContent);
 
   void save(); // save the updated Post object
 
-  static Posts *Find(int ID);
-
   void deletePost();
+
+  void AddLike(); // increament the likes by one
+
+  static Posts *Find(int ID);
 
   static stack<Posts> getAllPosts();
 
@@ -31,6 +35,4 @@ public:
 
   static stack<Posts>
   search(string s); // use the search engine to return a stack of result posts
-
-  void AddLike(); // increament the likes by one
 };

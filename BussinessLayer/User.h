@@ -55,11 +55,12 @@ public:
 
   Posts PublishPost(string postContent);
 
-  bool EditPost(string newPostContent); // the publisher is the only one that
+  bool EditPost(Posts &post,
+                string newPostContent); // the publisher is the only one that
                                         // able to edit the post
 
-  void DeltePost(Posts post); // the publisher is the only one that
-                              // able to delete the post
+  void DeletePost(Posts &post); // the publisher is the only one that
+                                // able to delete the post
 
   static bool IsExists(string Username, string password);
 

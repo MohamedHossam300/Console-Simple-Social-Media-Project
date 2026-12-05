@@ -52,7 +52,8 @@ private:
 
   static string _convertUserToLinearString(stUser user) {
     string row = to_string(user.ID) + _dataSeparator + user.Name +
-                 _dataSeparator + user.Password;
+                 _dataSeparator + user.Password; // solve the bug here where i
+                                                 // missed to store the username
     for (int i = 0; i < user.FollowingIDs.size(); i++)
       row += _dataSeparator + to_string(user.FollowingIDs[i]);
 
