@@ -36,7 +36,9 @@ public:
 
   /*
    * complete the getter and setter
-   * Note: ID is read only
+   * Note: ID, _FollowingIDs are read only
+   *       And the setter of password must checks that the old password that
+   *       entered is correct and accepts the new password parameter
    */
 
   static User AddUser(string Name, string Username, string Password);
@@ -45,6 +47,12 @@ public:
 
   bool followUser(int ID); // user can't follow himself or can't follow
 
+  static vector<pair<int, string>> UserBeginWith(string s);
+
+  // for the following funcions you must use the funcions in Posts class. Don't
+  // build it again
+  stack<Posts> getUserPosts();
+
   Posts PublishPost(string postContent);
 
   bool EditPost(string newPostContent); // the publisher is the only one that
@@ -52,8 +60,6 @@ public:
 
   void DeltePost(Posts post); // the publisher is the only one that
                               // able to delete the post
-
-  static vector<pair<int, string>> UserBeginWith(string s);
 
   static bool IsExists(string Username, string password);
 

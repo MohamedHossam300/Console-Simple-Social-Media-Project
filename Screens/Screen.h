@@ -13,7 +13,7 @@
 using namespace std;
 class Screen {
 private:
-  static void WaitForKey() {
+  static void _WaitForKey() {
 #ifdef _WIN32
     _getch();
 #else
@@ -58,9 +58,17 @@ protected:
      */
   }
 
-public:
+  static void ClearScreen() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+
+#endif // _WIN32
+  }
+
   static void SuspendScreen() {
     std::cout << "Press any key to continue...";
-    WaitForKey();
+    _WaitForKey();
   }
 };

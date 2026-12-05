@@ -27,5 +27,10 @@ public:
 
   static stack<Posts> getAllPosts();
 
+  static stack<Posts> getPostsByUserID(int UserID);
+
+  static stack<Posts>
+  search(string s); // use the search engine to return a stack of result posts
+
   void AddLike(); // increament the likes by one
 };

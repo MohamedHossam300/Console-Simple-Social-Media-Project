@@ -1,7 +1,9 @@
 #pragma once
 
+#include "../utils/StringLib.h"
 #include <stack>
 #include <string>
+
 using namespace std;
 class PostsDAL {
 public:
@@ -13,6 +15,10 @@ public:
   };
 
 private:
+  inline static string _postsDatabaseFileDirectory =
+      StringLib::PathOSAdapter("./Database/Posts.txt");
+  inline static string _dataSeparator = "#//#";
+
   static void
   _SaveChanges(); // save changes in database like delete and Update Posts
 
@@ -27,4 +33,6 @@ public:
   static void DeletePost(int ID);
 
   static stack<stPost> getAllPosts();
+
+  static stack<stPost> getPostsByUserID(int UserID);
 };

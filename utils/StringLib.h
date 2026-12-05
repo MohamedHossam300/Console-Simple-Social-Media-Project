@@ -21,4 +21,14 @@ public:
 
     return cells;
   }
+
+  static string PathOSAdapter(string path) {
+#ifdef _WIN32
+    for (int i = 0; i < path.size(); i++) {
+      if (path[i] == '/')
+        path[i] = '\\';
+    }
+#endif // _WIN32
+    return path;
+  }
 };

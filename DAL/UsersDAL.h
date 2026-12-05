@@ -18,7 +18,8 @@ public:
   };
 
 private:
-  inline static string _usersDatabaseFileDirectory = "./Database/Users.txt";
+  inline static string _usersDatabaseFileDirectory =
+      StringLib::PathOSAdapter("./Database/Users.txt");
   inline static string _dataSeparator = "#//#";
   inline static map<int, stUser> _users;
   inline static unordered_map<string, int> _usernamePasswordsPairs;
