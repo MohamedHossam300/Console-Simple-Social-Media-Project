@@ -89,7 +89,7 @@ public:
     }
   }
 
-  static bool addUser(stUser user); // user's username must be unique
+  static int addUser(stUser user); // user's username must be unique
 
   static bool update(stUser user);
 
