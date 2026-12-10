@@ -23,7 +23,7 @@ private:
   _SaveChanges(); // save changes in database like delete and Update Posts
 
 public:
-  static void AddPost(stPost post);
+  static int AddPost(stPost post);
 
   static void UpdatePost(stPost post); // the function get the new post info
                                        // like new post content or likes updates
