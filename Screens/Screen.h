@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <limits>
 
 #ifdef _WIN32
 #include <conio.h>
@@ -31,31 +32,46 @@ private:
   }
 
 protected:
+  static string ReadString() {
+    string s;
+    getline(cin >> ws, s);
+
+    return s;
+  }
+
   static void HeaderController(string title) {
-    /*
-     * print the header in this format
-     *
-     * ########################
-     *          Title
-     * ########################
-     * /
+    const int width = 24;
+    const string border(width, '#');
+    const int titleLength = static_cast<int>(title.length());
+    const int padding = (titleLength < width) ? (width - titleLength) / 2 : 0;
+
+    cout << border << '\n'
+         << string(padding, ' ') << title << '\n'
+         << border << '\n';
   }
 
   static int ChoiceController(vector<string> List) {
-    /*
-     * print choices in this format
-     *
-     * [1] string 1
-     * [2] string 2
-     * [3] string 3
-     * [4] string 4
-     * [5] string 5
-     * [6] string 6
-     * ...
-     * [n] string n
-     * Input a Number from 1 ~ n
-     * return the input number
-     */
+    if (List.empty()) {
+      return 0;
+    }
+
+    const int n = List.size();
+    for (int i = 0; i < n; ++i) {
+      cout << '[' << (i + 1) << "] " << List[i] << '\n';
+    }
+
+    int choice = 0;
+    while (true) {
+      cout << "Input a Number from 1 ~ " << n << ": ";
+      if (cin >> choice && choice >= 1 && choice <= n) {
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return choice;
+      }
+
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      cout << "Invalid input. Please enter a number from 1 ~ " << n << ".\n";
+    }
   }
 
   static void ClearScreen() {
@@ -64,7 +80,7 @@ protected:
 #else
     system("clear");
 
-#endif // _WIN32
+#endif
   }
 
   static void SuspendScreen() {
