@@ -275,15 +275,14 @@ public:
     return true;
   }
 
-  // Soft delete active post only
   static void DeletePost(int ID) {
 
     auto it = _posts.find(ID);
 
-    if (it == _posts.end() || it->second.is_deleted)
+    if (it == _posts.end())
       return;
 
-    it->second.is_deleted = true;
+    _posts.erase(it);
 
     _SaveChanges();
   }
