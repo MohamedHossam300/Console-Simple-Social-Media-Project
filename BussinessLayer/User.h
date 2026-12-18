@@ -34,20 +34,70 @@ public:
 
   string Username() { return _Username; }
 
-  /*
-   * complete the getter and setter
-   * Note: ID, _FollowingIDs are read only
-   *       And the setter of password must checks that the old password that
-   *       entered is correct and accepts the new password parameter
-   */
+  string Name() const { return _Name; }
 
-  static User AddUser(string Name, string Username, string Password);
+  vector<int> FollowingIDs() const { return _FollowingIDs; }
 
-  bool Save(); // save the updates of this object
+  void setName(string Name) {
+    if (!Name.empty()) {
+      _Name = Name;
+    }
+  }
 
-  bool followUser(int ID); // user can't follow himself or can't follow
+  bool setPassword(string oldPassword, string newPassword) {
+    if (oldPassword == _Password && !newPassword.empty()) {
+      _Password = newPassword;
+      return true;
+    }
+    return false;
+  }
 
-  static vector<pair<int, string>> UserBeginWith(string s);
+  static User AddUser(string Name, string Username, string Password) {
+    UsersDAL::stUser newUser;
+    newUser.Name = Name;
+    newUser.Username = Username;
+    newUser.Password = Password;
+
+    newUser.ID = UsersDAL::addUser(Name, Username, Password);
+
+    return User(newUser);
+  }
+
+  bool Save() {
+    UsersDAL::stUser currentUser;
+    currentUser.ID = _ID;
+    currentUser.Name = _Name;
+    currentUser.Username = _Username;
+    currentUser.Password = _Password;
+    currentUser.FollowingIDs = _FollowingIDs;
+
+    return UsersDAL::update(currentUser);
+  }
+  bool followUser(int ID) {
+    if (ID == _ID) {
+      return false;
+    }
+
+    for (int followedID : _FollowingIDs) {
+      if (followedID == ID) {
+        return false;
+      }
+    }
+
+    if (UsersDAL::followUser(_ID, ID)) {
+      _FollowingIDs.push_back(ID);
+      return true;
+    }
+
+    return false;
+  }
+  static vector<pair<int, string>> UserBeginWith(string s) {
+    return UsersDAL::BeginWith(s);
+  }
+
+  static bool IsExists(string Username, string password) {
+    return UsersDAL::IsExists(Username, password);
+  }
 
   // for the following funcions you must use the funcions in Posts class. Don't
   // build it again
@@ -61,8 +111,6 @@ public:
 
   void DeletePost(Posts &post); // the publisher is the only one that
                                 // able to delete the post
-
-  static bool IsExists(string Username, string password);
 
   static User *Find(int ID) {
     UsersDAL::stUser currentUser;
