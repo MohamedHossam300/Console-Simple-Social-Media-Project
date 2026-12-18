@@ -73,6 +73,7 @@ public:
 
     return UsersDAL::update(currentUser);
   }
+
   bool followUser(int ID) {
     if (ID == _ID) {
       return false;
@@ -101,16 +102,25 @@ public:
 
   // for the following funcions you must use the funcions in Posts class. Don't
   // build it again
-  stack<Posts> getUserPosts();
+  stack<Posts> getUserPosts() { return Posts::getPostsByUserID(_ID); }
 
-  Posts PublishPost(string postContent);
+  Posts PublishPost(string postContent) {
+    return Posts::PublishPost(_ID, postContent);
+  }
 
-  bool EditPost(Posts &post,
-                string newPostContent); // the publisher is the only one that
-                                        // able to edit the post
+  bool EditPost(Posts &post, string newPostContent) {
+    if (post.getUserID() != _ID) {
+      return false;
+    }
+    return post.EditPost(newPostContent);
+  }
 
-  void DeletePost(Posts &post); // the publisher is the only one that
-                                // able to delete the post
+  void DeletePost(Posts &post) {
+    if (post.getUserID() != _ID) {
+      return;
+    }
+    post.deletePost();
+  }
 
   static User *Find(int ID) {
     UsersDAL::stUser currentUser;
