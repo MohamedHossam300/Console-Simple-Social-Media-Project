@@ -89,6 +89,9 @@ public:
         pair<User *, int> currentUser = qu.front();
         qu.pop();
 
+        if (currentUser.second == 5)
+          break;
+
         const vector<int> &FollowingIDs = currentUser.first->_FollowingIDs;
 
         User *searchedUser;
@@ -132,6 +135,9 @@ public:
       while (!qu.empty()) {
         pair<User *, int> currentUser = qu.front();
         qu.pop();
+
+        if (currentUser.second == 3)
+          continue;
 
         const vector<int> &FollowingIDs = currentUser.first->_FollowingIDs;
 
